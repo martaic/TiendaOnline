@@ -1,14 +1,17 @@
 import useSeo from './hooks/useSeo';
 import { seoDe } from './datosSeo';
 
-// ===== DATOS DE CONTACTO (cámbialos solo aquí) =====
-const TELEFONO = '633 683 722';
-const WHATSAPP = '34633683722'; // con prefijo de España y sin espacios. Déjalo vacío ('') si no usáis WhatsApp
-const EMAIL = 'elpuestodeladieta@gmail.com'; // déjalo vacío ('') para ocultarlo
-const DIRECCION = 'Calle Bobadilla, 2';
-const LOCALIDAD = 'Jaraíz de la Vera (Cáceres)';
+import {
+  TELEFONO,
+  WHATSAPP,
+  EMAIL,
+  DIRECCION,
+  LOCALIDAD,
+  telefonoEnlace,
+  enlaceWhatsapp,
+} from './datosContacto';
 
-const telefonoEnlace = `+34${TELEFONO.replace(/\s/g, '')}`;
+// Los datos de contacto se cambian en src/datosContacto.js
 
 function Contacto() {
   // Título y descripción para Google
@@ -22,6 +25,26 @@ function Contacto() {
       </p>
 
       <div className="card shadow-sm border-0 p-4">
+        {/* WhatsApp (la forma preferida de contacto) */}
+        {WHATSAPP && (
+          <div className="d-flex align-items-start gap-3 mb-4">
+            <i className="bi bi-whatsapp fs-4 text-success" aria-hidden="true"></i>
+            <div>
+              <h2 className="fs-6 fw-bold mb-1">WhatsApp</h2>
+              <p className="small text-muted mb-2">Es la forma más rápida de hablar con nosotros.</p>
+              <a
+                href={enlaceWhatsapp()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-success rounded-pill px-4"
+              >
+                <i className="bi bi-whatsapp me-2" aria-hidden="true"></i>
+                Escríbenos por WhatsApp
+              </a>
+            </div>
+          </div>
+        )}
+
         {/* Teléfono */}
         <div className="d-flex align-items-start gap-3 mb-4">
           <i className="bi bi-telephone-fill fs-4 text-success"></i>
@@ -32,24 +55,6 @@ function Contacto() {
             </a>
           </div>
         </div>
-
-        {/* WhatsApp */}
-        {WHATSAPP && (
-          <div className="d-flex align-items-start gap-3 mb-4">
-            <i className="bi bi-whatsapp fs-4 text-success"></i>
-            <div>
-              <h2 className="fs-6 fw-bold mb-1">WhatsApp</h2>
-              <a
-                href={`https://wa.me/${WHATSAPP}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-success btn-sm rounded-pill px-3"
-              >
-                Escríbenos por WhatsApp
-              </a>
-            </div>
-          </div>
-        )}
 
         {/* Email (solo se muestra cuando exista) */}
         {EMAIL && (

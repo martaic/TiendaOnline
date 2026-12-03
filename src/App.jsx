@@ -8,6 +8,7 @@ import Navbar from './Navbar';
 import BarraCategorias from './components/BarraCategorias';
 import BarraAvisos from './BarraAvisos';
 import Footer from './Footer';
+import BotonWhatsapp from './components/BotonWhatsapp';
 import Especias from './Especias';
 import Gildas from './Gildas';
 import FrutosSecos from './FrutosSecos';
@@ -67,6 +68,7 @@ function App() {
         </Routes>
         </main>
         <Footer />
+        <BotonWhatsapp />
       </BrowserRouter>
     </CartProvider>
   );

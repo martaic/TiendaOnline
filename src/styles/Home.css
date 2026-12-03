@@ -240,3 +240,44 @@
 .section-title {
     text-align: left !important; /* Queda mejor alineado a la izquierda en sliders */
 }
+/* ===== Botón flotante de WhatsApp ===== */
+.boton-whatsapp {
+    position: fixed;
+    right: calc(18px + env(safe-area-inset-right, 0px));
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    z-index: 1040;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background-color: #25d366;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.9rem;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.boton-whatsapp:hover,
+.boton-whatsapp:focus-visible {
+    color: #ffffff;
+    transform: scale(1.08);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+.boton-whatsapp:focus-visible {
+    outline: 3px solid #128c7e;
+    outline-offset: 3px;
+}
+@media (max-width: 575.98px) {
+    .boton-whatsapp {
+        width: 52px;
+        height: 52px;
+        font-size: 1.7rem;
+        right: calc(14px + env(safe-area-inset-right, 0px));
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    }
+}
+@media print {
+    .boton-whatsapp { display: none; }
+}

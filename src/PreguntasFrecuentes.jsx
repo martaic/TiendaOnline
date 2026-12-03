@@ -7,6 +7,7 @@ import {
   DIA_CORTE,
   PLAZO,
 } from './datosEnvio';
+import { WHATSAPP, enlaceWhatsapp } from './datosContacto';
 
 // ================= PREGUNTAS FRECUENTES =================
 // Para añadir, quitar o cambiar una pregunta, toca solo esta lista.
@@ -86,8 +87,21 @@ const PREGUNTAS = [
     pregunta: 'Tengo otra duda, ¿cómo os contacto?',
     respuesta: (
       <>
-        Escríbenos o llámanos desde la página de <Link to="/contacto">contacto</Link>. Te
-        responderemos lo antes posible.
+        {WHATSAPP ? (
+          <>
+            Lo más rápido es{' '}
+            <a href={enlaceWhatsapp()} target="_blank" rel="noopener noreferrer">
+              escribirnos por WhatsApp
+            </a>
+            . También puedes llamarnos o escribirnos desde la página de{' '}
+            <Link to="/contacto">contacto</Link>.
+          </>
+        ) : (
+          <>
+            Escríbenos o llámanos desde la página de <Link to="/contacto">contacto</Link>. Te
+            responderemos lo antes posible.
+          </>
+        )}
       </>
     ),
   },

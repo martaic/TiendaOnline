@@ -2,6 +2,8 @@ import React, { useCallback, useEffect, useState } from 'react';
 import './styles/Home.css';
 import { useCart } from './context/CartContext';
 import ModalProducto from './components/ModalProducto';
+import OrdenarProductos from './components/OrdenarProductos';
+import { ordenarProductos, ORDEN_POR_DEFECTO } from './utils/ordenarProductos';
 import { getCollectionProducts } from './shopifyClient';
 import useSeo from './hooks/useSeo';
 import { seoDe } from './datosSeo';
@@ -164,6 +166,7 @@ function TarjetaNavidad({ item, onVerInfo, onAdd }) {
 // ================= PÁGINA =================
 function Navidad() {
   const [productos, setProductos] = useState([]);
+  const [orden, setOrden] = useState(ORDEN_POR_DEFECTO);
   const [filtro, setFiltro] = useState('todos');
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(false);
@@ -285,7 +288,8 @@ function Navidad() {
         </p>
       ) : (
         <div className="row g-4">
-          {productosFiltrados.map((item) => (
+          <OrdenarProductos orden={orden} onCambiar={setOrden} total={productosFiltrados.length} />
+          {ordenarProductos(productosFiltrados, orden).map((item) => (
             <TarjetaNavidad
               key={item.id}
               item={item}

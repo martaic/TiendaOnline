@@ -2,6 +2,8 @@ import React, { useCallback, useEffect, useState } from 'react';
 import './styles/Home.css';
 import { useCart } from './context/CartContext';
 import ModalProducto from './components/ModalProducto';
+import OrdenarProductos from './components/OrdenarProductos';
+import { ordenarProductos, ORDEN_POR_DEFECTO } from './utils/ordenarProductos';
 import { getCollectionProducts } from './shopifyClient';
 import useSeo from './hooks/useSeo';
 import { seoDe } from './datosSeo';
@@ -142,6 +144,7 @@ function TarjetaCaramelo({ item, onVerInfo, onAdd }) {
 // ================= PÁGINA =================
 function Caramelos() {
   const [productos, setProductos] = useState([]);
+  const [orden, setOrden] = useState(ORDEN_POR_DEFECTO);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(false);
   const [productoSeleccionado, setProductoSeleccionado] = useState(null);
@@ -221,7 +224,8 @@ function Caramelos() {
         </p>
       ) : (
         <div className="row g-4">
-          {productos.map((item) => (
+          <OrdenarProductos orden={orden} onCambiar={setOrden} total={productos.length} />
+          {ordenarProductos(productos, orden).map((item) => (
             <TarjetaCaramelo
               key={item.id}
               item={item}

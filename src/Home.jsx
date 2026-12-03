@@ -3,6 +3,7 @@ import './styles/Home.css';
 import { Link } from 'react-router-dom';
 import { useCart } from './context/CartContext';
 import { getCollectionProducts, getTopVentas } from './shopifyClient';
+import { ordenarProductos } from './utils/ordenarProductos';
 import PreguntasFrecuentes from './PreguntasFrecuentes';
 import useSeo from './hooks/useSeo';
 import { seoDe } from './datosSeo';
@@ -135,7 +136,8 @@ function Home() {
       resultados.forEach((res, i) => {
         const { clave, titulo } = SECCIONES[i];
         if (res.status === 'fulfilled') {
-          porSeccion[clave] = res.value || [];
+          // Top ventas va por número de ventas; el resto, por nombre de la A a la Z
+          porSeccion[clave] = SECCIONES[i].top ? res.value || [] : ordenarProductos(res.value || [], 'az');
         } else {
           console.error(`Error al cargar ${titulo}:`, res.reason);
           porSeccion[clave] = [];

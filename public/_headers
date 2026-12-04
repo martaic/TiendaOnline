@@ -16,5 +16,5 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.shopify.com; font-src 'self' data:; connect-src 'self' https://el-puesto-de-la-dieta.myshopify.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://tienda.elpuestodeladieta.es
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.shopify.com; font-src 'self' data:; connect-src 'self' https://el-puesto-de-la-dieta.myshopify.com https://judge.me https://api.judge.me; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://tienda.elpuestodeladieta.es
   ! Access-Control-Allow-Origin

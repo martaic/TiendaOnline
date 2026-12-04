@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import './styles/Home.css';
 import { useCart } from './context/CartContext';
 import ModalProducto from './components/ModalProducto';
+import EstrellasProducto from './components/Estrellas';
 import OrdenarProductos from './components/OrdenarProductos';
 import { ordenarProductos, ORDEN_POR_DEFECTO } from './utils/ordenarProductos';
 import { getCollectionProducts } from './shopifyClient';
@@ -104,6 +105,7 @@ function TarjetaDulce({ item, onVerInfo, onAdd }) {
 
         <div className="card-body d-flex flex-column text-center">
           <h2 className="card-title fw-bold fs-5">{item.nombre}</h2>
+          <EstrellasProducto producto={item} />
 
 
           {/* Enlace a ingredientes: solo si el producto tiene descripción en Shopify */}

@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { precioPorKilo } from '../utils/precioKilo';
+import ResenasProducto from './ResenasProducto';
+import EstrellasProducto from './Estrellas';
 
 // Formatea precios al estilo español: 3,50 €
 const formatoEuro = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
@@ -108,6 +110,8 @@ function ModalProducto({
               />
             )}
 
+            <EstrellasProducto producto={producto} />
+
             {/* Precio y tamaño */}
             {varianteActual && (
               <div className="text-center mb-3">
@@ -156,6 +160,9 @@ function ModalProducto({
                 </p>
               </div>
             )}
+
+            {/* Valoraciones de clientes (Judge.me) */}
+            <ResenasProducto producto={producto} color={color} />
           </div>
 
           <div className="modal-footer border-0 p-3 d-flex flex-column gap-2">

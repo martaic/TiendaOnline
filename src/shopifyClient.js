@@ -58,6 +58,9 @@ const COLLECTION_PRODUCTS_QUERY = `
 function adaptarProducto(node) {
   return {
     id: node.id,
+    handle: node.handle || '',
+    // Número del producto en Shopify (de "gid://shopify/Product/123" sacamos 123). Lo usa Judge.me
+    idNumerico: String(node.id || '').split('/').pop(),
     nombre: node.title,
     descripcion: node.description,
     imagen_url: node.featuredImage?.url || '',

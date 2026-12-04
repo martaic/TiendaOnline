@@ -281,3 +281,10 @@
 @media print {
     .boton-whatsapp { display: none; }
 }
+
+/* ===== Estrellas de valoraciones ===== */
+.estrellas,
+.estrellas:hover,
+.estrellas:focus {
+    color: #e0a100;
+}

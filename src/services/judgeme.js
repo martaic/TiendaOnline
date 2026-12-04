@@ -7,7 +7,7 @@
 // Shopify → Judge.me Reviews → Reseñas.
 
 const API = 'https://judge.me/api/v1';
-const CLAVE_PUBLICA = 'KydmuJ_nuJgBs1rtD3f6XebDljw';
+const CLAVE_PUBLICA = 'KydmuJ_nuJgBs1rtD3f6XebDIjw';
 const TIENDA = 'ykrs0v-b0.myshopify.com'; // dominio interno de la tienda en Shopify
 
 // Para apagar las valoraciones en toda la web, cambia true por false
@@ -72,15 +72,13 @@ export async function getValoraciones(producto) {
 }
 
 // ---------- Enviar una valoración nueva ----------
+// Se envía a nuestro intermediario (functions/api/valoracion.js), que se la pasa a Judge.me
 export async function enviarValoracion(producto, { nombre, email, estrellas, titulo, comentario }) {
-  const r = await fetch(`${API}/reviews`, {
+  const r = await fetch('/api/valoracion', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      api_token: CLAVE_PUBLICA,
-      shop_domain: TIENDA,
-      platform: 'shopify',
-      id: Number(producto.idNumerico),
+      id: producto.idNumerico,
       name: nombre,
       email,
       rating: estrellas,
@@ -88,6 +86,6 @@ export async function enviarValoracion(producto, { nombre, email, estrellas, tit
       body: comentario,
     }),
   });
-  if (!r.ok) throw new Error(`Judge.me ${r.status}`);
+  if (!r.ok) throw new Error(`Valoración ${r.status}`);
   return true;
 }

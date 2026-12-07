@@ -17,6 +17,7 @@ import Fritos from './Fritos';
 import Conservas from './Conservas';
 import Caramelos from './Caramelos';
 import Miel from './Miel';
+import Cookies from './Cookies';
 import Navidad from './Navidad';
 import FrutaDeshidratada from './FrutaDeshidratada';
 import SobreNosotros from './SobreNosotros';
@@ -51,6 +52,7 @@ function App() {
           <Route path="/envases" element={<Navigate to="/conservas" replace />} />
           <Route path="/caramelos" element={<Caramelos />} />
           <Route path="/miel" element={<Miel />} />
+          <Route path="/cookies" element={<Cookies />} />
           <Route path="/navidad" element={<Navidad />} />
           <Route path="/fruta-deshidratada" element={<FrutaDeshidratada />} />
           <Route path="/gildas" element={<Gildas />} />

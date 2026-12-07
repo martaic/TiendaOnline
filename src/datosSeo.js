@@ -66,6 +66,11 @@ export const PAGINAS = {
     descripcion:
       'Turrones, polvorones y dulces de Navidad, con y sin azúcar, de El Puesto de la Dieta. Solo en estas fechas, con envío a toda la península.',
   },
+  '/cookies': {
+    titulo: 'Cookies',
+    descripcion:
+      'Cookies crujientes por fuera y tiernas por dentro de El Puesto de la Dieta. Compra online con envío a toda la España peninsular.',
+  },
   '/miel': {
     titulo: 'Miel',
     descripcion:

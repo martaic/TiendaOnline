@@ -29,11 +29,26 @@ const CART_CREATE_MUTATION = `
   }
 `;
 
+async function pedirCarrito(input) {
+  const response = await fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Shopify-Storefront-Access-Token': shopifyConfig.publicAccessToken,
+    },
+    body: JSON.stringify({ query: CART_CREATE_MUTATION, variables: { input } }),
+  });
+  if (!response.ok) {
+    throw new Error(`Shopify respondió con el estado ${response.status}`);
+  }
+  return response.json();
+}
+
 /**
  * Crea un carrito en Shopify con los productos de nuestra web
  * y devuelve la URL de la página de pago de Shopify.
  */
-export async function createShopifyCheckout(cartItems) {
+export async function createShopifyCheckout(cartItems, direccion = null) {
   // Solo aceptamos IDs de VARIANTE reales de Shopify.
   // (Antes se intentaba "arreglar" un ID de producto cambiando el texto, pero eso no funciona:
   //  el ID de un producto y el de su variante son números distintos.)
@@ -63,28 +78,35 @@ export async function createShopifyCheckout(cartItems) {
     return line;
   });
 
-  const response = await fetch(endpoint, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'X-Shopify-Storefront-Access-Token': shopifyConfig.publicAccessToken,
+  const input = {
+    lines,
+    buyerIdentity: {
+      countryCode: 'ES', // precios y envíos para España
+      ...(direccion?.phone ? { phone: direccion.phone } : {}),
     },
-    body: JSON.stringify({
-      query: CART_CREATE_MUTATION,
-      variables: {
-        input: {
-          lines,
-          buyerIdentity: { countryCode: 'ES' }, // precios y envíos para España
-        },
-      },
-    }),
-  });
-
-  if (!response.ok) {
-    throw new Error(`Shopify respondió con el estado ${response.status}`);
+  };
+  // La dirección del formulario del carrito llega ya rellenada a la página de pago de Shopify
+  if (direccion) {
+    input.delivery = {
+      addresses: [{ address: { deliveryAddress: direccion }, selected: true, oneTimeUse: true }],
+    };
+    // Copia de seguridad: la dirección también queda en las notas del pedido
+    input.note =
+      `Dirección indicada en la web: ${direccion.firstName} ${direccion.lastName}, ` +
+      `${direccion.address1}${direccion.address2 ? ` (${direccion.address2})` : ''}, ` +
+      `${direccion.zip} ${direccion.city}. Tel. ${direccion.phone}`;
   }
 
-  const result = await response.json();
+  let result = await pedirCarrito(input);
+
+  // Si Shopify no acepta la dirección o el teléfono (p. ej. formato), creamos el carrito
+  // igualmente sin ellos: el cliente la verá vacía en la página de pago, pero puede comprar.
+  if (direccion && (result.errors?.length || result.data?.cartCreate?.userErrors?.length)) {
+    console.warn('Shopify no aceptó la dirección; se crea el pago sin ella:', result);
+    delete input.delivery;
+    delete input.buyerIdentity.phone;
+    result = await pedirCarrito(input);
+  }
 
   if (result.errors?.length) {
     throw new Error(result.errors[0].message);

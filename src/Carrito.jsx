@@ -1,8 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useCart } from './context/CartContext';
 import { Link } from 'react-router-dom';
 import { createShopifyCheckout } from './services/shopifyCheckout';
 import ComoFuncionaPedido from './ComoFuncionaPedido';
+import FormularioEnvio from './components/FormularioEnvio';
+import { DIRECCION_VACIA, validarDireccion, direccionParaShopify } from './utils/direccionEnvio';
 import { TRANSPORTISTA, COSTE_ENVIO, DIAS_ENVIO, DIA_CORTE, PLAZO } from './datosEnvio';
 import useSeo from './hooks/useSeo';
 import { seoDe } from './datosSeo';
@@ -25,10 +27,35 @@ const VENTAS_ACTIVAS = true;
 // y crea también la tarifa gratuita en Shopify
 const ENVIO_GRATIS_DESDE = null;
 
+// La dirección se recuerda en este navegador para no tener que escribirla en cada pedido
+const DIRECCION_KEY = 'elpuesto-direccion-envio';
+function leerDireccionGuardada() {
+  try {
+    return { ...DIRECCION_VACIA, ...JSON.parse(localStorage.getItem(DIRECCION_KEY) || '{}') };
+  } catch {
+    return DIRECCION_VACIA;
+  }
+}
+
 function Carrito() {
   const { cart, removeFromCart, updateQuantity, cartTotal } = useCart();
   const [pagando, setPagando] = useState(false);
   const [errorPago, setErrorPago] = useState('');
+  const [direccion, setDireccion] = useState(leerDireccionGuardada);
+  const [intentado, setIntentado] = useState(false);
+  const formRef = useRef(null);
+
+  // Los errores solo se enseñan después de pulsar "Confirmar y pagar", y se actualizan al corregir
+  const errores = intentado ? validarDireccion(direccion) : {};
+
+  // Guardamos la dirección mientras se escribe
+  useEffect(() => {
+    try {
+      localStorage.setItem(DIRECCION_KEY, JSON.stringify(direccion));
+    } catch {
+      // navegación privada: no pasa nada
+    }
+  }, [direccion]);
 
   // Título de la pestaña (el carrito no debe salir en Google)
   useSeo(seoDe('/carrito'));
@@ -59,10 +86,22 @@ function Carrito() {
 
   const handleCheckout = async () => {
     if (!VENTAS_ACTIVAS) return;
+    setIntentado(true);
+    const fallos = validarDireccion(direccion);
+    if (Object.keys(fallos).length > 0) {
+      setErrorPago('Revisa la dirección de envío: falta algún dato o hay alguno incorrecto.');
+      // Llevamos al cliente al primer campo con error (cuando ya se han pintado los avisos)
+      setTimeout(() => {
+        const primero = formRef.current?.querySelector('.is-invalid');
+        primero?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        primero?.focus({ preventScroll: true });
+      }, 0);
+      return;
+    }
     setPagando(true);
     setErrorPago('');
     try {
-      const checkoutUrl = await createShopifyCheckout(cart);
+      const checkoutUrl = await createShopifyCheckout(cart, direccionParaShopify(direccion));
       // Llevamos al cliente a la página de pago segura de Shopify
       window.location.href = checkoutUrl;
     } catch (error) {
@@ -194,9 +233,14 @@ function Carrito() {
             );
           })}
 
-          <Link to="/" className="btn btn-link text-success px-0">
+          <Link to="/" className="btn btn-link text-success px-0 mb-3">
             <i className="bi bi-arrow-left me-1"></i> Seguir comprando
           </Link>
+
+          {/* DIRECCIÓN DE ENVÍO (obligatoria antes de pagar) */}
+          <div ref={formRef} id="direccion-envio">
+            <FormularioEnvio datos={direccion} onCambiar={setDireccion} errores={errores} />
+          </div>
         </div>
 
         {/* RESUMEN DEL PEDIDO */}

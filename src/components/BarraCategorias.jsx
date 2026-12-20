@@ -7,7 +7,6 @@ import '../styles/Home.css';
 // "desde" / "hasta" (opcional, AAAA-MM-DD): la pestaña solo se ve entre esas fechas.
 //   El día "hasta" ya no aparece. Para la Navidad del año que viene, cambia solo las fechas.
 const CATEGORIAS = [
-  { nombre: 'Navidad', ruta: '/navidad', icono: '🎄', desde: '2026-11-01', hasta: '2027-01-07', destacada: true },
   { nombre: 'Encurtidos', ruta: '/aceitunas', icono: '/iconos/encurtidos.png' },
   { nombre: 'Gildas', ruta: '/gildas', icono: '/iconos/gildas.png' },
   { nombre: 'Especias', ruta: '/especias', icono: '/iconos/especias.png' },
